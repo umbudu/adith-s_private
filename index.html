@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adith's Private Videos</title>
+<style>
+:root{--bg:#090a0f;--card:#11131b;--card2:#171a24;--text:#f5f7ff;--muted:#9298aa;--accent:#8b5cf6;--accent2:#22d3ee;--border:#252938}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 15% 0%,#1a1031 0,transparent 35%),radial-gradient(circle at 90% 10%,#082b35 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}.brand span{color:#a78bfa}.pill{border:1px solid var(--border);background:#11131bcc;padding:9px 14px;border-radius:999px;color:#c9cde0;font-size:13px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:stretch}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.96;letter-spacing:-4px;margin:0 0 20px}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#a78bfa,#67e8f9);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;line-height:1.6;max-width:620px}.panel{background:linear-gradient(145deg,#141621e8,#0f1118e8);border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:0 20px 70px #0005}
+.upload{border:1.5px dashed #4b5165;border-radius:18px;padding:34px 18px;text-align:center;transition:.2s}.upload:hover{border-color:#9b7bf7;background:#ffffff03}.icon{font-size:34px;margin-bottom:8px}.upload h3{margin:8px 0}.upload p{font-size:13px;color:var(--muted)}button{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;background:linear-gradient(90deg,#8b5cf6,#06b6d4);color:white}.small{font-size:12px;color:var(--muted);margin-top:12px}
+input[type=file]{display:none}.section{margin-top:46px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.section h2{margin:0;font-size:24px}.sectionhead span{color:var(--muted);font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.media{aspect-ratio:1/1;background:var(--card);border:1px solid var(--border);border-radius:17px;overflow:hidden;position:relative}.media img,.media video{width:100%;height:100%;object-fit:cover}.placeholder{height:100%;display:flex;align-items:center;justify-content:center;color:#686e82;font-size:13px}.tag{position:absolute;left:10px;bottom:10px;background:#080910bb;backdrop-filter:blur(8px);padding:6px 9px;border-radius:8px;font-size:11px}
+.permission{margin-top:40px;padding:18px 20px;border-radius:16px;background:#17131b;border:1px solid #302437;color:#d5cde1}.permission strong{color:#f0eafa}.permission code{color:#c4b5fd}
+footer{margin-top:55px;color:#666c7c;text-align:center;font-size:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.hero h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><div class="brand">Adith's<span></span></div><div class="pill">🔒 Private group</div></nav>
+
+  <section class="hero">
+    <div>
+      <h1>Adhithinte leelavilasam<br><em>private drop.</em></h1>
+      <p>Adithinte echklooosives</p>
+      <div class="permission"><strong>🔐 Private by default.</strong><br>People who aren't approved for this group see <code>“You don't have permission to see this.”</code></div>
+    </div>
+
+    <div class="panel">
+      <div class="upload" id="drop">
+        <div class="icon">☁️</div>
+        <h3>Drop your memories here</h3>
+        <p>Photos and videos · up to 500 MB each</p>
+        <label for="files"><button type="button">Choose files</button></label>
+        <input id="files" type="file" accept="image/*,video/*" multiple>
+        <div class="small">Only members with upload permission should be able to use this.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sectionhead"><h2>Latest drops</h2><span id="count">1 items</span></div>
+    <div class="gallery" id="gallery">
+      <div class="media"><div class="placeholder"> <img src="uploads/adith.jpeg" alt="Group photo"></div></div>
+      <div class="media"><div class="placeholder">Your uploads will appear here</div></div>
+      <div class="media"><div class="placeholder">Your uploads will appear here</div></div>
+      <div class="media"><div class="placeholder">Your uploads will appear here</div></div>
+    </div>
+  </section>
+  <footer>CircleDrop · made for Adith, not the internet.</footer>
+</div>
+
+<script>
+const input=document.getElementById('files'), gallery=document.getElementById('gallery'), count=document.getElementById('count');
+let n=0;
+input.addEventListener('change',()=>{
+  [...input.files].forEach(file=>{
+    const box=document.createElement('div'); box.className='media';
+    const url=URL.createObjectURL(file);
+    if(file.type.startsWith('video/')){
+      const v=document.createElement('video'); v.src=url; v.controls=true; v.muted=true; box.appendChild(v);
+    }else{
+      const img=document.createElement('img'); img.src=url; img.alt=file.name; box.appendChild(img);
+    }
+    const tag=document.createElement('div'); tag.className='tag'; tag.textContent=file.name; box.appendChild(tag);
+    gallery.prepend(box); n++;
+  });
+  count.textContent=n+' item'+(n===1?'':'s');
+  input.value='';
+});
+</script>
+</body>
+</html>
